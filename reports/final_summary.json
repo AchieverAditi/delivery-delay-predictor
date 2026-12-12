@@ -1,0 +1,8 @@
+{
+  "mean_auc": 0.6385235028960855,
+  "mean_lift_top10": 2.025509143803659,
+  "coefficients": {
+    "slack_route": -0.684,
+    "slack_seller": 0.186
+  }
+}
