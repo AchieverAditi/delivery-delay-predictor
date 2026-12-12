@@ -1,0 +1,54 @@
+{
+  "main": {
+    "threshold": 0.11,
+    "flagged_share": 0.225,
+    "precision": 0.054,
+    "recall": 0.223,
+    "cost": 12097.0,
+    "cost_flag_none": 10190.0,
+    "cost_flag_all": 18603.0,
+    "saving_vs_none_%": -18.7
+  },
+  "sensitivity": {
+    "5": {
+      "threshold": 0.165,
+      "flagged_share": 0.079,
+      "precision": 0.09,
+      "recall": 0.129,
+      "cost": 5901.0,
+      "cost_flag_none": 5095.0,
+      "cost_flag_all": 18603.0,
+      "saving_vs_none_%": -15.8
+    },
+    "10": {
+      "threshold": 0.11,
+      "flagged_share": 0.225,
+      "precision": 0.054,
+      "recall": 0.223,
+      "cost": 12097.0,
+      "cost_flag_none": 10190.0,
+      "cost_flag_all": 18603.0,
+      "saving_vs_none_%": -18.7
+    },
+    "20": {
+      "threshold": 0.04,
+      "flagged_share": 0.463,
+      "precision": 0.047,
+      "recall": 0.399,
+      "cost": 20846.0,
+      "cost_flag_none": 20380.0,
+      "cost_flag_all": 18603.0,
+      "saving_vs_none_%": -2.3
+    },
+    "40": {
+      "threshold": 0.025,
+      "flagged_share": 0.552,
+      "precision": 0.046,
+      "recall": 0.467,
+      "cost": 31992.0,
+      "cost_flag_none": 40760.0,
+      "cost_flag_all": 18603.0,
+      "saving_vs_none_%": 21.5
+    }
+  }
+}

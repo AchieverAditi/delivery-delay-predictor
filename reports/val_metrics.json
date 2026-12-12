@@ -1,0 +1,26 @@
+{
+  "constant (train rate)":{
+    "roc_auc":0.5,
+    "pr_auc":0.0677,
+    "brier":0.0637,
+    "precision@top10%":0.0894,
+    "lift@top10%":1.3202,
+    "recall@top10%":0.132
+  },
+  "logistic regression":{
+    "roc_auc":0.737,
+    "pr_auc":0.1731,
+    "brier":0.0783,
+    "precision@top10%":0.2024,
+    "lift@top10%":2.9895,
+    "recall@top10%":0.2988
+  },
+  "LightGBM":{
+    "roc_auc":0.71,
+    "pr_auc":0.1542,
+    "brier":0.0643,
+    "precision@top10%":0.195,
+    "lift@top10%":2.8804,
+    "recall@top10%":0.2879
+  }
+}
