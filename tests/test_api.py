@@ -60,3 +60,6 @@ def test_unknown_seller_404(client):
 def test_bad_input_422(client):
     r = client.post("/predict", json={"seller_id": "s1", "customer_state": "rj", "promised_days": 20})
     assert r.status_code == 422
+def test_sample_sellers_and_home(client):
+    assert client.get("/sample-sellers").json() == {"sellers": ["s1"]}
+    assert client.get("/").status_code == 200

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery Delay Risk</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 560px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  label { display: block; margin-top: 1rem; font-weight: 600; }
+  select, input, button { width: 100%; padding: .6rem; margin-top: .3rem; font-size: 1rem; box-sizing: border-box; }
+  button { margin-top: 1.2rem; cursor: pointer; }
+  #out { margin-top: 1.5rem; padding: 1rem; border-radius: 8px; background: #f3f4f6; display: none; }
+  .high { background: #fde8e8 !important; } .low { background: #e6f4ea !important; }
+  small { color: #666; }
+</style>
+</head>
+<body>
+<h1>Delivery delay risk</h1>
+<p>Estimates how likely an order is to arrive after its promised date, using the promised time compared with what this route usually takes.</p>
+
+<label for="seller">Seller (sample IDs)</label>
+<select id="seller"></select>
+
+<label for="state">Customer state</label>
+<select id="state"></select>
+
+<label for="days">Promised delivery time (days)</label>
+<input id="days" type="number" min="1" max="120" value="15">
+
+<button id="go">Check risk</button>
+<div id="out"></div>
+<p><small>Trained on Olist data (2017 to Aug 2018). Demo only. See the README for limitations.</small></p>
+
+<script>
+const states = "AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO".split(" ");
+const stateSel = document.getElementById("state");
+states.forEach(s => stateSel.add(new Option(s, s)));
+stateSel.value = "RJ";
+
+fetch("/sample-sellers").then(r => r.json()).then(d => {
+  const sel = document.getElementById("seller");
+  d.sellers.forEach(id => sel.add(new Option(id.slice(0, 8) + "…", id)));
+});
+
+document.getElementById("go").onclick = async () => {
+  const out = document.getElementById("out");
+  const res = await fetch("/predict", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      seller_id: document.getElementById("seller").value,
+      customer_state: stateSel.value,
+      promised_days: parseFloat(document.getElementById("days").value)
+    })
+  });
+  out.style.display = "block";
+  if (!res.ok) { out.className = ""; out.textContent = "Error: " + (await res.json()).detail; return; }
+  const r = await res.json();
+  out.className = r.high_risk ? "high" : "low";
+  out.innerHTML = `<b>Risk score: ${(r.risk_score * 100).toFixed(1)}%</b> (${r.high_risk ? "high risk" : "not flagged"})<br>` +
+    `Route: ${r.route}${r.route_known ? "" : " (no history, using the overall average)"}<br>` +
+    `Typical time: ${r.typical_route_days} days, promised: ${r.promised_days} days, slack: ${r.slack_days} days`;
+};
+</script>
+</body>
+</html>

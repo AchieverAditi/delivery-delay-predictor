@@ -1,9 +1,13 @@
+from pathlib import Path
+
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from app import scoring
 
 app = FastAPI(title="Delivery Delay Risk API")
+STATIC = Path(__file__).parent / "static"
 
 
 class OrderIn(BaseModel):
@@ -26,6 +30,17 @@ class OrderOut(BaseModel):
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(STATIC / "index.html")
+
+
+@app.get("/sample-sellers")
+def sample_sellers():
+    bundle = scoring.load_bundle()
+    return {"sellers": list(bundle["seller_state"])[:8]}
 
 
 @app.post("/predict", response_model=OrderOut)
