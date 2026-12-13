@@ -15,8 +15,9 @@ Path("reports").mkdir(exist_ok=True)
 
 df = pd.read_csv("data/processed/features.csv", parse_dates=["order_purchase_timestamp"])
 df["slack_route"] = df["promised_days"] - df["route_avg_days"]
-df["slack_seller"] = df["promised_days"] - df["seller_avg_days"]
-FEATS = ["slack_route", "slack_seller"]
+# no seller history -> treat as an average seller (0)
+df["seller_rel"] = (df["seller_avg_days"] - df["route_avg_days"]).fillna(0)
+FEATS = ["slack_route"]
 
 # Sep-Oct 2018 contain only ~20 orders, so the usable data ends in August
 df = df[df["order_purchase_timestamp"] < "2018-09-01"].copy()
